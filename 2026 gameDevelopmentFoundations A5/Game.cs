@@ -15,7 +15,8 @@ namespace MohawkGame2D
         /// </summary>
         public void Setup()
         {
-
+            Window.SetTitle("GeoMash");
+            Window.SetSize(800, 400);
         }
 
         /// <summary>
@@ -23,7 +24,7 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-
+            
         }
     }
 
