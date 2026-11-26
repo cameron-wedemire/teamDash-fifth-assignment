@@ -10,6 +10,9 @@ namespace MohawkGame2D
     /// </summary>
     public class Game
     {
+        //for each level to know where to put everything, this is hte bottom middle of each map
+        public Vector2 originPoint = new Vector2(400, 0);
+
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
