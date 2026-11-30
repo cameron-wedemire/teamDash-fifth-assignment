@@ -39,7 +39,14 @@ namespace MohawkGame2D
         public void Update()
         {
             //temp will be called from the main code later once other class lists are added
+            tempBlockXY = Input.GetMousePosition();
+
             character.playerGround(tempBlockXY, tempBlockWidthHeight);
+            //temp block draw for jump function creation
+            Draw.FillColor = Color.OffWhite;
+            Draw.LineColor = Color.Green;
+            Draw.Rectangle(tempBlockXY, tempBlockWidthHeight);
+
 
             //call player update
             character.Update();

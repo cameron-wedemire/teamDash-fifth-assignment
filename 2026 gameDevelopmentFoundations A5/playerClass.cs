@@ -32,7 +32,7 @@ public class player
         //temp player hit circles for visualization... top right=wallHitCheck, bottom right=floor hit check, bottom left floor hit check + ramp hit check
         Draw.FillColor = Color.Red;
         //top right
-        Draw.Circle(this.playerCenterXY + new Vector2(10, -10), 5);
+        Draw.Circle(this.playerCenterXY + new Vector2(10, -3), 5);
         //bottom right
         Draw.Circle(this.playerCenterXY + new Vector2(10, 10), 5);
         //bottom left
@@ -43,21 +43,18 @@ public class player
     public void playerGround(Vector2 tileCenterXY, Vector2 tileWidthAndHeight)
     {
         //detect if hitting wall (since player will only go 1 direction left/right will only check player top right). will need number change once player sprite done
-        //if ()
-        //{
-
-        //}
+        if ((this.playerCenterXY.X + 10 > tileCenterXY.X) && (this.playerCenterXY.X + 10 < (tileCenterXY.X + tileWidthAndHeight.X)))
+        {
+            if ((this.playerCenterXY.Y -3 > tileCenterXY.Y) && (this.playerCenterXY.Y -3 < (tileCenterXY.Y + tileWidthAndHeight.Y)))
+            {
+                Console.WriteLine("oi");
+                Console.WriteLine("");
+            }
+        }
 
         //detect if standing on ground
         //will set playerOnGround = true
         //will set player Y value to the top of the object
-
-
-
-        //temp block draw for jump function creation
-        Draw.FillColor = Color.OffWhite;
-        Draw.LineColor = Color.Green;
-        Draw.Rectangle(tileCenterXY, tileWidthAndHeight);
     }
 
     public void playerObsticle()
