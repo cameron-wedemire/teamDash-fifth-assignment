@@ -16,7 +16,7 @@ namespace MohawkGame2D
 
         //class creation calls
         player character = new player();
-
+        
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
@@ -24,6 +24,8 @@ namespace MohawkGame2D
         {
             Window.SetTitle("GeoMash");
             Window.SetSize(800, 400);
+
+            character.Setup();
         }
 
         /// <summary>
@@ -31,7 +33,7 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-            
+            character.Update();
         }
     }
 
