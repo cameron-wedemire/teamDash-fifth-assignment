@@ -47,14 +47,21 @@ public class player
         {
             if ((this.playerCenterXY.Y -3 > tileCenterXY.Y) && (this.playerCenterXY.Y -3 < (tileCenterXY.Y + tileWidthAndHeight.Y)))
             {
-                Console.WriteLine("oi");
-                Console.WriteLine("");
+                this.playerDeath = true;
             }
         }
 
-        //detect if standing on ground
-        //will set playerOnGround = true
-        //will set player Y value to the top of the object
+        //detect if standing on ground (either bottom left or bottom right of player is on the top of the tile)
+        if (((this.playerCenterXY.X - 10 > tileCenterXY.X) && (this.playerCenterXY.X - 10 < (tileCenterXY.X + tileWidthAndHeight.X))) || (this.playerCenterXY.X + 10 > tileCenterXY.X) && (this.playerCenterXY.X + 10 < (tileCenterXY.X + tileWidthAndHeight.X)))
+        {
+            if ((this.playerCenterXY.Y + 10 > tileCenterXY.Y) && (this.playerCenterXY.Y + 10 < (tileCenterXY.Y + 15)))
+            {
+                //set bottom of player to top of tile
+                this.playerCenterXY.Y = tileCenterXY.Y - 10;
+                //tells the player it is on the ground thus able to jump
+                this.playerOnGround = true;
+            }
+        }
     }
 
     public void playerObsticle()

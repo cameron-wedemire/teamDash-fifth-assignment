@@ -38,6 +38,8 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
+            Window.ClearBackground(Color.Gray);
+
             //temp will be called from the main code later once other class lists are added
             tempBlockXY = Input.GetMousePosition();
 
