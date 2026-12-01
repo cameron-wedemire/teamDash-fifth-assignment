@@ -17,7 +17,8 @@ public class player
     public void Setup()
     {
         //the X value of the playerCenterXY will never change
-        this.playerCenterXY = new Vector2(200,300);
+        //this.playerCenterXY = new Vector2(200,300); //this is where it WILL spawn
+        this.playerCenterXY = new Vector2(200,200); //this is test spawn
         this.playerSpeedXY = new Vector2(0, 0);
         this.playerOnGround = false;
         this.playerDeath = false;
@@ -45,8 +46,12 @@ public class player
         {
             this.playerSpeedXY.Y += 0.2f;
         }
+
         //change player y based on its speed variable, the X will change the origin points position in the main group
-        this.playerCenterXY.Y += this.playerSpeedXY.Y;
+        //this.playerCenterXY.Y += this.playerSpeedXY.Y;
+
+
+
 
         //draw the player (temp till i get the sprite), will later be changed to make an exploding spyral when the player dies and needs to stop origin movement
         if (this.playerDeath == false)
@@ -100,8 +105,15 @@ public class player
         }
     }
 
-    public void playerObsticle()
+    public void playerRamp(Vector2 tileCenterXY, Vector2 tileWidthAndHeight)
     {
+        //checks if the player is on the X value of the ramp
+        if ((this.playerCenterXY.X - 10 > tileCenterXY.X) && (this.playerCenterXY.X - 10 < (tileCenterXY.X + tileWidthAndHeight.X)))
+        {
+            //need to make it so the player is only told its on the ground when its actually below the tangent, and when it is the origin X speed will be changed by changing player X speed
 
+
+            //Console.WriteLine("oi");
+        }
     }
 }
