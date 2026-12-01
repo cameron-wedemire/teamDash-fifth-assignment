@@ -9,6 +9,8 @@ public class player
 {
     //variables
     public Vector2 playerCenterXY;
+    //the player speed x will only be non 0 when on ramps, speed y will be changed far more often then x as it is the only axis the player can control
+    public Vector2 playerSpeedXY;
     bool playerOnGround;
     public bool playerDeath;
 
@@ -16,17 +18,47 @@ public class player
     {
         //the X value of the playerCenterXY will never change
         this.playerCenterXY = new Vector2(200,300);
+        this.playerSpeedXY = new Vector2(0, 0);
         this.playerOnGround = false;
         this.playerDeath = false;
     }
 
     public void Update()
     {
-        //place code here to allow the player to jump ONLY WHEN playerOnGround==true
+        //allows the player to jump ONLY WHEN playerOnGround==true
+        if (playerOnGround == true)
+        {
+            //checks if player is trying to jump
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
+            {
+                //change player speed to -5 which acts like player jumping
+                this.playerSpeedXY.Y = -5;
+            }
+            else
+            {
+                //if player isnt trying to jump it will set the players speed to 0 so it isnt at terminal speed when it falls off the platform
+                this.playerSpeedXY.Y = 0;
+            }
+        }
+        //if player not on ground and not at terminal velocity apply gravity to the players speed
+        else if (this.playerSpeedXY.Y < 7)
+        {
+            this.playerSpeedXY.Y += 0.2f;
+        }
+        //change player y based on its speed variable, the X will change the origin points position in the main group
+        this.playerCenterXY.Y += this.playerSpeedXY.Y;
 
+        //draw the player (temp till i get the sprite), will later be changed to make an exploding spyral when the player dies and needs to stop origin movement
+        if (this.playerDeath == false)
+        {
+            Draw.FillColor = Color.Cyan;
 
-        //draw the player
-        Draw.FillColor = Color.Cyan;
+        }
+        else
+        {
+            Draw.FillColor = Color.Red;
+        }
+
         Draw.Circle(this.playerCenterXY, 15);
 
         //temp player hit circles for visualization... top right=wallHitCheck, bottom right=floor hit check, bottom left floor hit check + ramp hit check
@@ -60,6 +92,10 @@ public class player
                 this.playerCenterXY.Y = tileCenterXY.Y - 10;
                 //tells the player it is on the ground thus able to jump
                 this.playerOnGround = true;
+            }
+            else
+            {
+                this.playerOnGround = false;
             }
         }
     }
