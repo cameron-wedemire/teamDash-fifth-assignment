@@ -18,8 +18,7 @@ public class player
     public void Setup()
     {
         //the X value of the playerCenterXY will never change
-        //this.playerCenterXY = new Vector2(200,300); //this is where it WILL spawn
-        this.playerCenterXY = new Vector2(200,200); //this is test spawn
+        this.playerCenterXY = new Vector2(200,300); //this is where it WILL spawn
         this.playerSpeedXY = new Vector2(0, 0);
         this.playerOnGround = false;
         this.playerOnRamp = false;
@@ -116,8 +115,6 @@ public class player
         //checks if the player is on the X value of the ramp
         if ((this.playerCenterXY.X - 10 > tileCenterXY.X) && (this.playerCenterXY.X - 10 < (tileCenterXY.X + tileWidthAndHeight.X)))
         {
-            //need to make it so the player is only told its on the ground when its actually below the tangent, and when it is the origin X speed will be changed by changing player X speed
-
             //(player and tile centerXY difference + 10) < (player and tile difference in height + tile height) && not below the ramp
             if (((tileCenterXY.Y - this.playerCenterXY.Y) +10 < ((tileCenterXY.X - this.playerCenterXY.X)  + tileWidthAndHeight.Y)) && (this.playerCenterXY.Y < (tileCenterXY.Y + tileWidthAndHeight.Y)))
             {
