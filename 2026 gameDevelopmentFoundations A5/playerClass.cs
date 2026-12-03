@@ -12,6 +12,7 @@ public class player
     //the player speed x will only be non 0 when on ramps, speed y will be changed far more often then x as it is the only axis the player can control
     public Vector2 playerSpeedXY;
     bool playerOnGround;
+    bool playerOnRamp;
     public bool playerDeath;
 
     public void Setup()
@@ -21,6 +22,7 @@ public class player
         this.playerCenterXY = new Vector2(200,200); //this is test spawn
         this.playerSpeedXY = new Vector2(0, 0);
         this.playerOnGround = false;
+        this.playerOnRamp = false;
         this.playerDeath = false;
     }
 
@@ -41,6 +43,10 @@ public class player
                 this.playerSpeedXY.Y = 0;
             }
         }
+        else if (this.playerOnRamp == true)
+        {
+            this.playerSpeedXY.Y = 0;
+        }
         //if player not on ground and not at terminal velocity apply gravity to the players speed
         else if (this.playerSpeedXY.Y < 7)
         {
@@ -48,7 +54,7 @@ public class player
         }
 
         //change player y based on its speed variable, the X will change the origin points position in the main group
-        //this.playerCenterXY.Y += this.playerSpeedXY.Y;
+        this.playerCenterXY.Y += this.playerSpeedXY.Y;
 
 
 
@@ -112,8 +118,14 @@ public class player
         {
             //need to make it so the player is only told its on the ground when its actually below the tangent, and when it is the origin X speed will be changed by changing player X speed
 
-
-            //Console.WriteLine("oi");
+            //(player and tile centerXY difference + 10) < (player and tile difference in height + tile height) && not below the ramp
+            if (((tileCenterXY.Y - this.playerCenterXY.Y) +10 < ((tileCenterXY.X - this.playerCenterXY.X)  + tileWidthAndHeight.Y)) && (this.playerCenterXY.Y < (tileCenterXY.Y + tileWidthAndHeight.Y)))
+            {
+                //set bottom of player to top of ramp at current hypotonuse Y value
+                this.playerCenterXY.Y = tileCenterXY.Y - ((tileCenterXY.X - this.playerCenterXY.X) + tileWidthAndHeight.Y) + 3;
+                //tell player playerOnRamp = true to stop jump code and in main code speed up the origins X movement speed.. FIX LATER TO TURN FALSE AFTER ALL RAMPS ARE CHECKED WITHOUT PLAYER BEING MOVED
+                this.playerOnRamp = true;
+            }
         }
     }
 }
