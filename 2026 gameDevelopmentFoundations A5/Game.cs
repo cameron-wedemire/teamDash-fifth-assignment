@@ -18,12 +18,6 @@ namespace MohawkGame2D
         //class creation calls
         player character = new player();
 
-        //variables
-        //temp for creation
-        Vector2 tempBlockXY = new Vector2(200, 350);
-        Vector2 tempBlockWidthHeight = new Vector2(30, 30);
-        
-
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
@@ -41,20 +35,6 @@ namespace MohawkGame2D
         public void Update()
         {
             Window.ClearBackground(Color.Gray);
-
-            //temp will be called from the main code later once other class lists are added
-            tempBlockXY = Input.GetMousePosition();
-
-            //character.playerGround(tempBlockXY, tempBlockWidthHeight);
-            ////temp block draw for jump function creation
-            //Draw.FillColor = Color.OffWhite;
-            //Draw.LineColor = Color.Green;
-            //Draw.Rectangle(tempBlockXY, tempBlockWidthHeight);
-            
-            character.playerRamp(tempBlockXY, tempBlockWidthHeight);
-            Draw.FillColor = Color.OffWhite;
-            Draw.LineColor = Color.Green;
-            Draw.Line(tempBlockXY, tempBlockXY + new Vector2(tempBlockWidthHeight.X, tempBlockWidthHeight.Y));
 
             //call player update
             character.Update();
