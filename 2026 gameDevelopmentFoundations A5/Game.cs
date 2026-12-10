@@ -21,6 +21,8 @@ public class Game
     // Set up the game
     public void Setup()
     {
+        Window.SetTitle("GeoMash");
+
         // Set the game window size
         Window.SetSize(800, 600);
 
