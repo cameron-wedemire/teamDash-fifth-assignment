@@ -2,7 +2,6 @@
 using System.Numerics;
 using System.Collections.Generic;
 
-
 namespace MohawkGame2D;
 
 public class Level
