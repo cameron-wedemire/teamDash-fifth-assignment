@@ -1,44 +1,127 @@
-﻿// Include the namespaces (code libraries) you need below.
-using System;
+﻿using System;
 using System.Numerics;
+using System.Collections.Generic;
 
-// The namespace your code is in.
-namespace MohawkGame2D
+
+namespace MohawkGame2D;
+
+public class Game
 {
-    /// <summary>
-    ///     Your game code goes inside this class!
-    /// </summary>
-    public class Game
+    // Create the player object
+    private player runner = new player();
+
+    // Create the level object
+    private Level level = new Level();
+
+    // Stores how far the world has scrolled
+    private float scroll;
+
+    // Checks if the player has completed the game
+    private bool won;
+
+    // Set up the game
+    public void Setup()
     {
-        //for each level to know where to put everything, this is hte bottom middle of each map
-        public Vector2 originPoint = new Vector2(400, 0);
-        int nextLevelX = 1000; //change later, will be set each level to the next location and will be originPoint+this
-        public Vector2 originSpeedXY = new Vector2(5, 0); //temp numbers
+        // Set the game window size
+        Window.SetSize(800, 600);
 
-        //class creation calls
-        player character = new player();
+        // Create level layouts
+        level = Level.Build();
 
-        /// <summary>
-        ///     Setup runs once before the game loop begins.
-        /// </summary>
-        public void Setup()
+        // Set up the player
+        runner.Setup();
+
+        // Reset the scrolling position
+        scroll = 0;
+
+        // Reset the win state
+        won = false;
+    }
+
+    // Update the game every frame
+    public void Update()
+    {
+        // Clear the screen using a black background
+        Window.ClearBackground(Color.White);
+
+
+        // RESTART SYSTEM
+
+        // Allow the player to restart after dying or winning
+        if (runner.playerDeath || won)
         {
-            Window.SetTitle("GeoMash");
-            Window.SetSize(800, 400);
+            // Press Space to restart
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
+            {
+                // Reset the player
+                runner.Setup();
 
-            character.Setup();
+                // Reset the map position
+                scroll = 0;
+
+                // Reset the win state
+                won = false;
+            }
+        }
+        else
+        {
+            // Update movement and collision
+            runner.Update(level, ref scroll);
+
+            // Calculate the player's world position
+            float playerWorldX = scroll + player.ScreenX;
+
+            // Check if the player has reached the finish
+            if (!runner.playerDeath &&
+                playerWorldX >= level.FinishX)
+            {
+                won = true;
+            }
         }
 
-        /// <summary>
-        ///     Update runs every frame.
-        /// </summary>
-        public void Update()
-        {
-            Window.ClearBackground(Color.Gray);
 
-            //call player update
-            character.Update();
+        // Draw all platforms, ramps and obstacles
+        level.Render(scroll);
+
+        // Draw the finish marker
+        Draw.FillColor = Color.Green;
+
+        Draw.Rectangle(
+            level.FinishX - scroll,
+            360,
+            15,
+            120
+        );
+
+        // Draw the player
+        runner.Render();
+
+
+
+
+        // DEATH INDICATOR
+        if (runner.playerDeath)
+        {
+            // Display a red bar when the player dies
+            Draw.FillColor = Color.Red;
+            Draw.Rectangle(300, 100, 200, 30);
+        }
+
+
+
+
+        // WIN INDICATOR
+        if (won)
+        {
+            // Display a green bar when the player wins
+            Draw.FillColor = Color.Green;
+            Draw.Rectangle(300, 100, 200, 30);
         }
     }
 
+    // Temporary current level
+    int currentLevel = 0;
+
+    // Temporary origin position
+    Vector2 origin = new Vector2(0, 0);
 }
