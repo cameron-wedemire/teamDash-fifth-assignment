@@ -31,7 +31,7 @@ public class player
     public const float Gravity = 0.4f;
 
     // Controls the height of the player's jump
-    public const float JumpSpeed = -11.5f;
+    public const float JumpSpeed = -5;
 
     // Controls the normal movement speed
     public const float MoveSpeed = 4;
@@ -43,7 +43,7 @@ public class player
     public void Setup()
     {
         // Set the player's starting position
-        playerCenterXY = new Vector2(ScreenX, 300);
+        playerCenterXY = new Vector2(ScreenX, 450);
 
         // Reset the player's speed
         playerSpeedXY = Vector2.Zero;
@@ -71,28 +71,36 @@ public class player
         float oldY = playerCenterXY.Y;
         float oldBottom = oldY + Half;
 
-        // Allow the player to jump while on the ground
-        if (playerOnGround &&
-            !playerOnRamp &&
-            Input.IsKeyboardKeyPressed(KeyboardKey.Space))
+        //allows the player to jump ONLY WHEN playerOnGround==true
+        if (playerOnGround == true)
         {
-            // Move the player upwards
-            playerSpeedXY.Y = JumpSpeed;
+            //checks if player is trying to jump
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space) == true)
+            {
+                //change player speed to JumpSpeed which acts like player jumping
+                playerSpeedXY.Y = JumpSpeed;
+            }
+            else
+            {
+                //if player isnt trying to jump it will set the players speed to 0 so it isnt at terminal speed when it falls off the platform
+                playerSpeedXY.Y = 0;
+            }
         }
-        else if (playerOnGround || playerOnRamp)
+        else if (playerOnRamp == true)
         {
-            // Stop vertical movement on a surface
             playerSpeedXY.Y = 0;
         }
-
-        // Apply gravity to the player
-        playerSpeedXY.Y += Gravity;
-
-        // Limit the player's falling speed
-        if (playerSpeedXY.Y > 10)
+        //if player not on ground and not at terminal velocity apply gravity to the players speed
+        else if (playerSpeedXY.Y < 7)
         {
-            playerSpeedXY.Y = 10;
+            playerSpeedXY.Y += 0.2f;
         }
+
+        //change player y based on its speed variable, the X will change the origin points position in the main group
+        playerCenterXY.Y += playerSpeedXY.Y;
+
+        //---
+
 
         // Increase movement speed while sliding
         if (wasOnRamp)

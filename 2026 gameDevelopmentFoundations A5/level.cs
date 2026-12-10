@@ -58,22 +58,22 @@ public class Level
 
         // Create the first jumping block
         level.Platforms.Add(
-            new Platform(420, 450, 1, 1)
+            new Platform(550, 450, 1, 1)
         );
 
         // Create a taller jumping block
         level.Platforms.Add(
-            new Platform(600, 420, 1, 2)
+            new Platform(720, 420, 1, 2)
         );
 
         // Create two spikes
         level.Obstacles.Add(
-            new Obstacle(660, 450, 2)
+            new Obstacle(460, 450, 2)
         );
 
         // Create a small platform
         level.Platforms.Add(
-            new Platform(780, 450, 1, 1)
+            new Platform(900, 400, 1, 1)
         );
 
         // Create a row of spikes
@@ -93,7 +93,7 @@ public class Level
 
         // Create the tutorial slide
         level.Ramps.Add(
-            new Ramp(1140, 390, 5, 3)
+            new Ramp(1140, 390, 7, 3)
         );
 
 
@@ -113,12 +113,12 @@ public class Level
 
         // Create a floating platform
         level.Platforms.Add(
-            new Platform(2100, 420, 3, 1)
+            new Platform(2150, 390, 3, 1)
         );
 
         // Place a spike on the floating platform
         level.Obstacles.Add(
-            new Obstacle(2160, 390, 1)
+            new Obstacle(2210, 360, 1)
         );
 
         // Create a taller platform
@@ -126,10 +126,10 @@ public class Level
             new Platform(2310, 360, 3, 4)
         );
 
-        // Create spikes on the taller platform
-        level.Obstacles.Add(
-            new Obstacle(2370, 330, 1)
-        );
+        //// Create spikes on the taller platform
+        //level.Obstacles.Add(
+        //    new Obstacle(2370, 330, 1)
+        //);
 
         // Create a row of ground spikes
         level.Obstacles.Add(
