@@ -12,6 +12,7 @@ namespace MohawkGame2D
     {
         //for each level to know where to put everything, this is hte bottom middle of each map
         public Vector2 originPoint = new Vector2(400, 0);
+        public Vector2 spriteTestPos = new Vector2(20, 20);
         int nextLevelX = 1000; //change later, will be set each level to the next location and will be originPoint+this
 
         //class creation calls
@@ -24,6 +25,8 @@ namespace MohawkGame2D
         {
             Window.SetTitle("GeoMash");
             Window.SetSize(800, 400);
+            //800, 400
+
         }
 
         /// <summary>
@@ -31,7 +34,31 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-            
+            assetLoading.Setup();
+            Draw();
+
+        }
+        public void Draw()
+        {
+            Graphics.Rotation = 0;
+            Graphics.DrawSubset(
+               assetLoading.spriteSheet,
+               spriteTestPos,
+               assetLoading.player,
+               assetLoading.spriteSize,
+               assetLoading.spriteRotation
+               );
+
+            Graphics.Rotation = 0;
+            Graphics.DrawSubset(
+               assetLoading.spriteSheet,
+               new Vector2(500, 100),
+               assetLoading.block1,
+               assetLoading.spriteSize,
+               assetLoading.spriteRotation
+               );
+
+
         }
     }
 
