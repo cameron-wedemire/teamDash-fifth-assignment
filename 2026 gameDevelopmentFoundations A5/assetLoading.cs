@@ -11,7 +11,7 @@ public class assetLoading
     //public static Texture2D spriteSheet2;
     public static Texture2D spriteSheet;
     public static Vector2 spriteSize = new Vector2(30F, 30F);
-    public static Vector2 spriteRotation = new Vector2(0F, 0F);
+    public static Vector2 spriteRotation = new Vector2(15F, 15F);
 
     public static Vector2 player = new Vector2(0F, 0F);
     public static Vector2 block = new Vector2(30F, 0F);

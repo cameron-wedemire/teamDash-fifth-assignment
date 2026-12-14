@@ -264,6 +264,13 @@ public class player
         }
 
         // Draw the temporary player shape
-        Draw.Circle(playerCenterXY, Half);
+        //Draw.Circle(playerCenterXY, Half);
+        Graphics.DrawSubset(
+               assetLoading.spriteSheet,
+               playerCenterXY,
+               assetLoading.player,
+               assetLoading.spriteSize,
+               assetLoading.spriteRotation
+               );
     }
 }

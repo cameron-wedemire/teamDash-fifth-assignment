@@ -37,6 +37,9 @@ public class Game
 
         // Reset the win state
         won = false;
+
+        // 
+        assetLoading.Setup();
     }
 
     // Update the game every frame
