@@ -71,7 +71,7 @@ public class Ramp
                 Graphics.DrawSubset(
                 assetLoading.spriteSheet,
                 new Vector2(screenX, top),
-                assetLoading.transparentRamp,
+                assetLoading.ramp,
                 assetLoading.spriteSize
                 );
             }

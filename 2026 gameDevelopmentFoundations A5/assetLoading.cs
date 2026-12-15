@@ -14,11 +14,12 @@ public class assetLoading
     public static Vector2 spriteRotation = new Vector2(15F, 15F);
 
     public static Vector2 player = new Vector2(0F, 0F);
+    public static Vector2 playerBroken = new Vector2(0F, 30F);
     public static Vector2 platform = new Vector2(30F, 0F);
     public static Vector2 ramp = new Vector2(120F, 0F);
     public static Vector2 transparentRamp = new Vector2(120F, 60F);
     public static Vector2 redSpike = new Vector2(90F, 0F);
-    public static Vector2 block = new Vector2(0F, 30F);
+    //public static Vector2 block = new Vector2(0F, 30F);
 
 
     public static void Setup()

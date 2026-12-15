@@ -256,21 +256,29 @@ public class player
         // Change the player colour depending on their state
         if (playerDeath)
         {
-            Draw.FillColor = Color.Red;
+            //Draw.FillColor = Color.Red;
+            Graphics.DrawSubset(
+            assetLoading.spriteSheet,
+            playerCenterXY,
+            assetLoading.playerBroken,
+            assetLoading.spriteSize,
+            assetLoading.spriteRotation
+            );
         }
         else
         {
-            Draw.FillColor = Color.Cyan;
+            //Draw.FillColor = Color.Cyan;
+            Graphics.DrawSubset(
+            assetLoading.spriteSheet,
+            playerCenterXY,
+            assetLoading.player,
+            assetLoading.spriteSize,
+            assetLoading.spriteRotation
+            );
         }
 
         // Draw the temporary player shape
         //Draw.Circle(playerCenterXY, Half);
-        Graphics.DrawSubset(
-               assetLoading.spriteSheet,
-               playerCenterXY,
-               assetLoading.player,
-               assetLoading.spriteSize,
-               assetLoading.spriteRotation
-               );
+
     }
 }
