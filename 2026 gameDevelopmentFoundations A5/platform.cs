@@ -33,11 +33,17 @@ public class Platform
             for (int y = 0; y < Size.Y; y += TileSize)
             {
                 // Draw one 30x30 tile
-                Draw.Rectangle(
-                    Position.X + x - scroll,
-                    Position.Y + y,
-                    TileSize,
-                    TileSize
+                //Draw.Rectangle(
+                //    Position.X + x - scroll,
+                //    Position.Y + y,
+                //    TileSize,
+                //    TileSize
+                //);
+                Graphics.DrawSubset(
+                assetLoading.spriteSheet,
+                new Vector2(Position.X + x - scroll, Position.Y + y),
+                assetLoading.platform,
+                assetLoading.spriteSize
                 );
             }
         }

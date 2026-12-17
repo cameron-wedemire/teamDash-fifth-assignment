@@ -21,11 +21,7 @@ public class Level
     // Draw all the level objects
     public void Render(float scroll)
     {
-        // Draw every platform
-        foreach (Platform platform in Platforms)
-        {
-            platform.Render(scroll);
-        }
+
 
         // Draw every ramp
         foreach (Ramp ramp in Ramps)
@@ -37,6 +33,12 @@ public class Level
         foreach (Obstacle obstacle in Obstacles)
         {
             obstacle.Render(scroll);
+        }
+
+        // Draw every platform
+        foreach (Platform platform in Platforms)
+        {
+            platform.Render(scroll);
         }
     }
 

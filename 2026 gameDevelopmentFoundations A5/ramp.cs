@@ -62,11 +62,17 @@ public class Ramp
                 float height = Y + Height - top;
 
                 // Draw one vertical section
-                Draw.Rectangle(
-                    screenX,
-                    top,
-                    1,
-                    height
+                //Draw.Rectangle(
+                //    screenX,
+                //    top,
+                //    1,
+                //    height
+                //);
+                Graphics.DrawSubset(
+                assetLoading.spriteSheet,
+                new Vector2(screenX, top),
+                assetLoading.ramp,
+                assetLoading.spriteSize
                 );
             }
         }

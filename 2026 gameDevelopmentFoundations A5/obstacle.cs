@@ -49,6 +49,7 @@ public class Obstacle
 
             if (height > 0)
             {
+                Draw.FillColor = Color.Red;
                 Draw.Rectangle(
                     x - scroll,
                     top,
@@ -73,6 +74,7 @@ public class Obstacle
                     float height = 15 -
                         Math.Abs(j - 14.5f);
 
+                    Draw.FillColor = Color.Red;
                     Draw.Rectangle(
                         spikeX + j - scroll,
                         spikeY - height,
